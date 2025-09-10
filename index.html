@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora IMC</title>
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #ccc;
+        }
+        div {
+            display: flex;
+            flex-direction: column;
+            width: 400px;
+            border: 1px solid #fafafa;
+            padding: 15px 25px;
+            background: #fafafa;
+            border-radius: 10px;
+        }
+        h1 {
+            text-align: center;
+        }
+        input{
+            height: 25px;
+            margin-bottom: 10px;
+            padding: 0 5px;
+        }
+        button{
+            height: 50px;
+            font-size: 15px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin: 15px 0;
+            border: 0;
+            border-radius: 10px;
+            background-color: #ff0000;
+            color: #fafafa ;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1> Calculadora de IMC</h1>
+        <label for= "altura">Digite aqui a sua altura: </label>
+        <input type="number" id="altura">
+        <label for="peso">Digite aqui seu peso:</label>
+        <input type="number" id="peso">
+        <button id="calcular">Calcular</button>
+    </div>
+    <script>
+            var calcular = document.getElementById("calcular");
+            calcular.addEventListener("click", () => {
+                //Obter altura
+                var altura = +document.getElementById("altura").value;
+                // Obter peso
+                var peso = +document.getElementById("peso").value;
+                //Calcular o IMC utilizando a altuta e o peso informados
+                var imc = peso / (altura * altura);
+                //com o IMC calculado, encontrar a situação na tabela. se o resultado for ...
+                var situacao = "";
+                // abaixo de 17 então, a situação é Muito abaixo do peso
+                if (imc < 17)
+                    situacao = "Muito abaixo do peso";
+                else if(imc >= 17 && imc <= 18.39)
+                    situacao = "Abaixo do peso";
+                else if (imc >= 18.4 && imc <=24.99)
+                    situacao = "Peso Normal";
+                else if (imc >=25 && imc <=29.99)
+                    situacao = "Acima do peso";
+                else if (imc >=30 && imc <=34.99)
+                    situacao = "Obesidade I";
+                else if (imc >=35 && imc <=39.99)
+                    situacao = "Obesidade II (Severa)";
+                else if (imc > 40)
+                    situacao = "Obesidade III (Mórbida)";
+                    //exibir situação
+                alert("Seu IMC é "  + imc.toFixed(2) + " - " + situacao);
+            });
+
+    </script>
+
+</body>
+</html>
